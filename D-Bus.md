@@ -7,26 +7,16 @@ Brick обладает простой поддержкой интеграции 
  * `org.brick.Brick.AppInterface::Quit()` - Выйти:-) 
 
  * `org.brick.Brick.AppWindowInterface::Hide()` - свернуть Brick в system tray/indicator
- * `org.brick.Brick.AppWindowInterface::Present()` - отобразить Brick
+ * `org.brick.Brick.AppWindowInterface::Present()` - показать главное окно, поведение в большей степени зависит от используемого менеджера окон
  * `org.brick.Brick.AppWindowInterface::ToggleVisibility()` - изменить состояние отображения главного окна. Аналогично паре Hide + Present в зависимости от текущего состояния
 
 И несколько событий: 
  * `org.brick.Brick.AppInterface::IndicatorBadgeChanged (i:badge, b:important)` - изменено кол-во новых сообщений 
- * `org.brick.Brick.AppInterface::IndicatorStateChanged (s:state)` - изменено состояние индикатора. Сейчас поддерживаются "offline", "online", "dnd", "away", "flash" и "flash-important"
+ * `org.brick.Brick.AppInterface::IndicatorStateChanged (s:state)` - изменено состояние индикатора. На текцщий момент поддерживаются "offline", "online", "dnd", "away", "flash" и "flash-important"
  * `org.brick.Brick.AppInterface::IndicatorTooltipChanged (s:text)` - изменен тултип индикатора 
 
-Вы всегда можете посмотреть его сами вызвав метод `org.freedesktop.DBus.Introspectable.Introspect` для нужного объекта (`/org/brick/Brick/App` и `/org/brick/Brick/AppWindow`). 
-Так же, пока в основном в целях демонстрации, существует простой скрипт-клиент [brick_client.py](/buglloc/brick/blob/master/stuff/brick_client.py) для управления Brick. Возможно, чуть позже он так же будет включен в пакеты для Ubuntu и ArchLinux.
-Работает очень просто, на вход принимает одну их команд:
-```
-brick_client.py {present,hide,toggle,user_away,user_present,watch,introspect}
-```
-Т.е. если вам, например, нужно установить статус "отошел" при блокировке экрана - достаточно вызвать: 
-```
-brick_client.py user_away
-```
-При этом будет выведено отладочное сообщение (пока в основном в диагностических целях) и зафаерится правильное событие для JavaScript части: 
+Вы всегда можете посмотреть его сами вызвав метод `org.freedesktop.DBus.Introspectable.Introspect` для нужного объекта (`/org/brick/Brick/App` и `/org/brick/Brick/AppWindow`).
+Так же в лог Brick будет записано отладочное сообщение (пока в основном в диагностических целях). Например, при вызове `org.brick.Brick.AppInterface::UserAway()`: 
 ```
 [0208/234700:INFO:dbus_protocol.cpp(60)] Bus method org.brick.Brick.AppInterface::UserAway called
 ```
-Не исключено, что когда появится поддержка решений marketplace, это же API появится и в D-Bus:-) 
