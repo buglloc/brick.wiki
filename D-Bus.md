@@ -2,7 +2,7 @@ Brick обладает простой поддержкой интеграции 
 На текущий момент в D-Bus доступно совсем не много, это простое управление приложением: 
  * `org.brick.Brick.AppInterface::UserAway()` - сообщить что пользователь отошел. Удобно, например, посылать перед блокировкой экрана, что бы был установлен корректный статус Away
  * `org.brick.Brick.AppInterface::UserPresent()` - аналогично UserAway, только сообщить о том что пользователь вернулся
- * `org.brick.Brick.AppInterface::ShowAddAccountDialog (b:switch_on_save)` - показать диалог добавления нового аккаунта. switch_on_save сообщает нужно ли переключиться на него после сохранения 
+ * `org.brick.Brick.AppInterface::ShowAddAccountDialog (b:switch_on_save)` - показать диалог добавления нового аккаунта. `switch_on_save` сообщает нужно ли переключиться на него после сохранения 
  * `org.brick.Brick.AppInterface::ShowAccountsDialog()` - показать диалог списка аккаунтов 
  * `org.brick.Brick.AppInterface::Quit()` - Выйти:-) 
 
@@ -12,7 +12,7 @@ Brick обладает простой поддержкой интеграции 
 
 И несколько событий: 
  * `org.brick.Brick.AppInterface::IndicatorBadgeChanged (i:badge, b:important)` - изменено кол-во новых сообщений 
- * `org.brick.Brick.AppInterface::IndicatorStateChanged (s:state)` - изменено состояние индикатора. На текцщий момент поддерживаются "offline", "online", "dnd", "away", "flash" и "flash-important"
+ * `org.brick.Brick.AppInterface::IndicatorStateChanged (s:state)` - изменено состояние индикатора. На текцщий момент поддерживаются `offline`, `online`, `dnd`, `away`, `flash` и `flash-important`
  * `org.brick.Brick.AppInterface::IndicatorTooltipChanged (s:text)` - изменен тултип индикатора 
 
 Вы всегда можете посмотреть его сами вызвав метод `org.freedesktop.DBus.Introspectable.Introspect` для нужного объекта (`/org/brick/Brick/App` и `/org/brick/Brick/AppWindow`).
